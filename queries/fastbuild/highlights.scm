@@ -4,13 +4,13 @@
 
 ; (interpolation (identifier) @variable)
 (array
-  (expression
+  (usage
     (identifier) @variable.parameter))
 
 ;(array (compound (usage (identifier) @variable.parameter)))
 ; (array (expression (interpolation (identifier) @variable.member)))
 (struct
-  (expression
+  (usage
     (identifier) @variable.member))
 
 (struct
