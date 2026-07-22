@@ -363,6 +363,7 @@
   {
     "type": "define",
     "named": true,
+    "extra": true,
     "fields": {
       "variable": {
         "multiple": false,
@@ -379,11 +380,13 @@
   {
     "type": "else",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
     "type": "endif",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
@@ -425,6 +428,7 @@
   {
     "type": "if",
     "named": true,
+    "extra": true,
     "fields": {
       "condition": {
         "multiple": false,
@@ -441,6 +445,7 @@
   {
     "type": "import",
     "named": true,
+    "extra": true,
     "fields": {
       "variable": {
         "multiple": false,
@@ -493,6 +498,7 @@
   {
     "type": "include",
     "named": true,
+    "extra": true,
     "fields": {
       "filename": {
         "multiple": false,
@@ -611,6 +617,7 @@
   {
     "type": "once",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
@@ -792,6 +799,7 @@
   {
     "type": "undef",
     "named": true,
+    "extra": true,
     "fields": {
       "variable": {
         "multiple": false,
@@ -808,6 +816,7 @@
   {
     "type": "unknown",
     "named": true,
+    "extra": true,
     "fields": {},
     "children": {
       "multiple": false,
@@ -988,7 +997,8 @@
   },
   {
     "type": "comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "decimal",

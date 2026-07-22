@@ -58,15 +58,15 @@
   name: (identifier) @function)
 
 ((call
-  (identifier) @_func @keyword.conditional)
+  name: (identifier) @_func @keyword.conditional)
   (#eq? @_func "If"))
 
 ((call
-  (identifier) @_func @keyword.repeat)
+  name: (identifier) @_func @keyword.repeat)
   (#eq? @_func "ForEach"))
 
 ((call
-  (identifier) @_func @function.builtin)
+  name: (identifier) @_func @function.builtin)
   (#any-of? @_func
     "exists" "file_exists" "Alias" "Compiler" "Copy" "CopyDir" "CSAssembly" "DLL" "Error" "Exec"
     "Executable" "Library" "ListDependencies" "ObjectList" "Print" "RemoveDir" "Settings" "Test"
