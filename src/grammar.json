@@ -295,6 +295,22 @@
           "name": "identifier"
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "arguments",
+              "content": {
+                "type": "SYMBOL",
+                "name": "message"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "SYMBOL",
           "name": "_preprocessor_end"
         }
@@ -475,6 +491,41 @@
         }
       ]
     },
+    "elif": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "#"
+              },
+              {
+                "type": "STRING",
+                "value": "elif"
+              }
+            ]
+          },
+          "named": false,
+          "value": "#elif"
+        },
+        {
+          "type": "FIELD",
+          "name": "condition",
+          "content": {
+            "type": "SYMBOL",
+            "name": "preprocessor_expression"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_preprocessor_end"
+        }
+      ]
+    },
     "else": {
       "type": "SEQ",
       "members": [
@@ -528,6 +579,56 @@
           "name": "_preprocessor_end"
         }
       ]
+    },
+    "error": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "#"
+              },
+              {
+                "type": "STRING",
+                "value": "error"
+              }
+            ]
+          },
+          "named": false,
+          "value": "#error"
+        },
+        {
+          "type": "FIELD",
+          "name": "message",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "message"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_preprocessor_end"
+        }
+      ]
+    },
+    "message": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[^\\r\\n]+"
+      }
     },
     "once": {
       "type": "SEQ",
@@ -1467,6 +1568,14 @@
     {
       "type": "SYMBOL",
       "name": "unknown"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "elif"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "error"
     }
   ],
   "conflicts": [],

@@ -31,6 +31,8 @@ module.exports = grammar({
     $.else,
     $.endif,
     $.unknown,
+    $.elif,
+    $.error,
   ],
 
   word: ($) => $.identifier,
@@ -83,15 +85,21 @@ module.exports = grammar({
     placeholder: ($) =>
       seq(token.immediate("%"), field("argument", choice($.decimal, "@", "*"))),
 
-    unknown: ($) => seq("#", $.identifier, $._preprocessor_end),
+    unknown: ($) =>
+      seq("#", $.identifier, optional(field("arguments", $.message)), $._preprocessor_end),
     define: ($) => preprocessor($, "define", field("variable", $.identifier)),
     undef: ($) => preprocessor($, "undef", field("variable", $.identifier)),
     import: ($) => preprocessor($, "import", field("variable", $.identifier)),
     include: ($) => preprocessor($, "include", field("filename", $.string)),
     if: ($) =>
       preprocessor($, "if", field("condition", $.preprocessor_expression)),
+    elif: ($) =>
+      preprocessor($, "elif", field("condition", $.preprocessor_expression)),
     else: ($) => preprocessor($, "else"),
     endif: ($) => preprocessor($, "endif"),
+    error: ($) =>
+      preprocessor($, "error", field("message", optional($.message))),
+    message: (_) => token.immediate(/[^\r\n]+/),
     once: ($) => preprocessor($, "once"),
     preprocessor_expression: ($) =>
       choice(

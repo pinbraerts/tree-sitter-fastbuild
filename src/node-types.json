@@ -378,6 +378,23 @@
     }
   },
   {
+    "type": "elif",
+    "named": true,
+    "extra": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "preprocessor_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "else",
     "named": true,
     "extra": true,
@@ -388,6 +405,23 @@
     "named": true,
     "extra": true,
     "fields": {}
+  },
+  {
+    "type": "error",
+    "named": true,
+    "extra": true,
+    "fields": {
+      "message": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "message",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "function_definition",
@@ -817,7 +851,18 @@
     "type": "unknown",
     "named": true,
     "extra": true,
-    "fields": {},
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "message",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": false,
       "required": true,
@@ -884,11 +929,19 @@
     "named": false
   },
   {
+    "type": "#elif",
+    "named": false
+  },
+  {
     "type": "#else",
     "named": false
   },
   {
     "type": "#endif",
+    "named": false
+  },
+  {
+    "type": "#error",
     "named": false
   },
   {
@@ -1027,6 +1080,10 @@
   {
     "type": "in",
     "named": false
+  },
+  {
+    "type": "message",
+    "named": true
   },
   {
     "type": "not in",
