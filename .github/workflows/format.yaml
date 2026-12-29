@@ -2,7 +2,7 @@ name: Format and check queries
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - .github/workflows/**
       - queries
