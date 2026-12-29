@@ -1,7 +1,12 @@
 {
   "name": "tree-sitter-fastbuild",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "FASTBuild grammar for tree-sitter",
+  "author": "Marcin Lawski <lawski.marcin@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mlawski/tree-sitter-fastbuild"
+  },
   "main": "bindings/node",
   "types": "bindings/node",
   "keywords": [

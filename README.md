@@ -2,6 +2,9 @@
 
 [FASTBuild](https://github.com/fastbuild/fastbuild) grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter)
 
+A maintained fork of [pinbraerts/tree-sitter-fastbuild](https://github.com/pinbraerts/tree-sitter-fastbuild)
+(MIT — see [LICENSE](LICENSE) for the original copyright). Developed with tree-sitter CLI 0.27.3.
+
 ## Usage
 
 It's not published on grammar lists yet
@@ -10,7 +13,7 @@ It's not published on grammar lists yet
 
 ```lua
 {
-  "pinbraerts/tree-sitter-fastbuild",
+  "mlawski/tree-sitter-fastbuild",
   build = ":TSInstall fastbuild",
   dependencies = {
     "nvim-treesitter/nvim-treesitter",
@@ -31,7 +34,7 @@ vim.filetype.add {
 }
 parsers.fastbuild = {
   install_info = {
-    url = 'https://github.com/pinbraerts/tree-sitter-fastbuild.git',
+    url = 'https://github.com/mlawski/tree-sitter-fastbuild.git',
     branch = 'main',
     files = {
       'src/parser.c',

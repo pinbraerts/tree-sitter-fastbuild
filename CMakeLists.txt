@@ -1,15 +1,16 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-fastbuild
-        VERSION "0.0.1"
+        VERSION "0.1.0"
         DESCRIPTION "FASTBuild grammar for tree-sitter"
-        HOMEPAGE_URL "https://github.com/tree-sitter/tree-sitter-fastbuild"
+        HOMEPAGE_URL "https://github.com/mlawski/tree-sitter-fastbuild"
         LANGUAGES C)
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)
 option(TREE_SITTER_REUSE_ALLOCATOR "Reuse the library allocator" OFF)
 
-set(TREE_SITTER_ABI_VERSION 14 CACHE STRING "Tree-sitter ABI version")
+# Must match `#define LANGUAGE_VERSION` in the committed src/parser.c (ABI 15).
+set(TREE_SITTER_ABI_VERSION 15 CACHE STRING "Tree-sitter ABI version")
 if(NOT ${TREE_SITTER_ABI_VERSION} MATCHES "^[0-9]+$")
     unset(TREE_SITTER_ABI_VERSION CACHE)
     message(FATAL_ERROR "TREE_SITTER_ABI_VERSION must be an integer")

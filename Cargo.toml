@@ -1,11 +1,12 @@
 [package]
 name = "tree-sitter-fastbuild"
 description = "FASTBuild grammar for the tree-sitter parsing library"
-version = "0.0.1"
+version = "0.1.0"
+authors = ["Marcin Lawski <lawski.marcin@gmail.com>"]
 keywords = ["incremental", "parsing", "FASTBuild"]
 categories = ["parsing", "text-editors"]
-repository = "https://github.com/pinbraerts/tree-sitter-fastbuild"
-homepage = "https://github.com/pinbraerts/tree-sitter-fastbuild"
+repository = "https://github.com/mlawski/tree-sitter-fastbuild"
+homepage = "https://github.com/mlawski/tree-sitter-fastbuild"
 readme = "README.md"
 edition = "2021"
 license = "MIT"
@@ -22,7 +23,10 @@ include = [
 path = "bindings/rust/lib.rs"
 
 [dependencies]
-tree-sitter = "~0.21.0"
+tree-sitter-language = "0.1"
+
+[dev-dependencies]
+tree-sitter = "0.27"
 
 [build-dependencies]
 cc = "1.0"
