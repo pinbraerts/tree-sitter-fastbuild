@@ -104,6 +104,10 @@
       {
         "type": "or",
         "named": true
+      },
+      {
+        "type": "preprocessor_parenthesis",
+        "named": true
       }
     ]
   },
@@ -721,6 +725,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "preprocessor_parenthesis",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "preprocessor_expression",
+          "named": true
+        }
+      ]
     }
   },
   {

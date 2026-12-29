@@ -1,0 +1,186 @@
+====================
+Parenthesized condition
+====================
+#if ( __WINDOWS__ || __MACOS__ ) && !__LINUX__
+.A = 1
+#endif
+--------------------
+(source_file
+ (if
+  condition: (and
+   left: (preprocessor_parenthesis
+    (or
+     left: (identifier)
+     right: (identifier)))
+   right: (not
+    right: (identifier))))
+ (compound
+  left: (usage
+   variable: (identifier))
+  (assign
+   right: (decimal)))
+ (endif))
+
+====================
+Negated parenthesis
+====================
+#if !(__LINUX__ || __MACOS__)
+.A = 1
+#endif
+--------------------
+(source_file
+ (if
+  condition: (not
+   right: (preprocessor_parenthesis
+    (or
+     left: (identifier)
+     right: (identifier)))))
+ (compound
+  left: (usage
+   variable: (identifier))
+  (assign
+   right: (decimal)))
+ (endif))
+
+========
+Once
+========
+#once
+.A = 1
+--------
+(source_file
+ (once)
+ (compound
+  left: (usage
+   variable: (identifier))
+  (assign
+   right: (decimal))))
+
+=====================
+For Each two loop vars
+=====================
+ForEach( .A, .B in .As, .Bs )
+{
+  .Out + 'x'
+}
+--------------------
+(source_file
+ (call
+  name: (identifier)
+  arguments: (arguments
+   (usage
+    variable: (identifier))
+   (in
+    left: (usage
+     variable: (identifier))
+    right: (usage
+     variable: (identifier)))
+   (usage
+    variable: (identifier)))
+  body: (array
+   (compound
+    left: (usage
+     variable: (identifier))
+    (concatenate
+     right: (string
+      single_quoted: (single_quoted)))))))
+
+================
+Not equal in If
+================
+If( .A != .B )
+{
+}
+----------------
+(source_file
+ (call
+  name: (identifier)
+  arguments: (arguments
+   (compare
+    left: (usage
+     variable: (identifier))
+    right: (usage
+     variable: (identifier))))
+  body: (array)))
+
+=================
+Negation in If
+=================
+If( !.Flag )
+{
+}
+-----------------
+(source_file
+ (call
+  name: (identifier)
+  arguments: (arguments
+   (not
+    right: (usage
+     variable: (identifier))))
+  body: (array)))
+
+====================
+Array concatenation
+====================
+.A + { .B = 2 }
+--------------------
+(source_file
+ (compound
+  left: (usage
+   variable: (identifier))
+  (concatenate
+   right: (array
+    (compound
+     left: (usage
+      variable: (identifier))
+     (assign
+      right: (decimal)))))))
+
+=================
+Caret scope assign
+=================
+^Var = 'x'
+-----------------
+(source_file
+ (compound
+  left: (usage
+   variable: (identifier))
+  (assign
+   right: (string
+    single_quoted: (single_quoted)))))
+
+======================
+Subtract single quoted
+======================
+.Var - 'x'
+----------------------
+(source_file
+ (compound
+  left: (usage
+   variable: (identifier))
+  (subtract
+   right: (string
+    single_quoted: (single_quoted)))))
+
+================
+Anonymous scope
+================
+{
+  .A = 1
+}
+----------------
+(source_file
+ (array
+  (compound
+   left: (usage
+    variable: (identifier))
+   (assign
+    right: (decimal)))))
+
+===============
+Comment at EOF
+===============
+; no newline after this
+-----------------
+(source_file
+ (comment))

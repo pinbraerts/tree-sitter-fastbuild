@@ -703,40 +703,65 @@
           },
           "named": true,
           "value": "call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "preprocessor_parenthesis"
         }
       ]
     },
-    "preprocessor_call": {
+    "preprocessor_parenthesis": {
       "type": "SEQ",
       "members": [
-        {
-          "type": "FIELD",
-          "name": "name",
-          "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
-          }
-        },
         {
           "type": "STRING",
           "value": "("
         },
         {
-          "type": "FIELD",
-          "name": "arguments",
-          "content": {
-            "type": "REPEAT",
-            "content": {
-              "type": "SYMBOL",
-              "name": "preprocessor_expression"
-            }
-          }
+          "type": "SYMBOL",
+          "name": "preprocessor_expression"
         },
         {
           "type": "STRING",
           "value": ")"
         }
       ]
+    },
+    "preprocessor_call": {
+      "type": "PREC_RIGHT",
+      "value": 8,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "name",
+            "content": {
+              "type": "SYMBOL",
+              "name": "identifier"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "("
+          },
+          {
+            "type": "FIELD",
+            "name": "arguments",
+            "content": {
+              "type": "REPEAT",
+              "content": {
+                "type": "SYMBOL",
+                "name": "preprocessor_expression"
+              }
+            }
+          },
+          {
+            "type": "STRING",
+            "value": ")"
+          }
+        ]
+      }
     },
     "preprocessor_or": {
       "type": "PREC_LEFT",

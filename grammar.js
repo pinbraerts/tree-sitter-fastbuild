@@ -109,13 +109,20 @@ module.exports = grammar({
         alias($.preprocessor_and, $.and),
         alias($.preprocessor_or, $.or),
         alias($.preprocessor_call, $.call),
+        $.preprocessor_parenthesis,
       ),
+    // FASTBuild supports grouping in boolean conditions: `#if ( A && B ) || C`
+    // (BFFBooleanExpParser: bool-exp = (bool-exp))
+    preprocessor_parenthesis: ($) => seq("(", $.preprocessor_expression, ")"),
     preprocessor_call: ($) =>
-      seq(
-        field("name", $.identifier),
-        "(",
-        field("arguments", repeat($.preprocessor_expression)),
-        ")",
+      prec.right(
+        precedence.function,
+        seq(
+          field("name", $.identifier),
+          "(",
+          field("arguments", repeat($.preprocessor_expression)),
+          ")",
+        ),
       ),
     preprocessor_or: ($) =>
       prec.left(

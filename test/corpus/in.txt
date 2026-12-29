@@ -1,6 +1,6 @@
-==
+========
 In
-==
+========
 If( .String in .ArrayOfStrings )
 {
 }
@@ -10,27 +10,26 @@ If( "StringLiteral" not in .ArrayOfStrings )
 If( .ArrayOfStrings1 not in .ArrayOfStrings2 )
 {
 }
---
+--------
 (source_file
- (if
-  condition: (in
-   lhs: (usage (variable (identifier)))
-   rhs: (usage (variable (identifier)))
-  )
-  body: (array)
- )
- (if
-  condition: (not_in
-   lhs: (string (double_quoted))
-   rhs: (usage (variable (identifier)))
-  )
-  body: (array)
- )
- (if
-  condition: (not_in
-   lhs: (usage (variable (identifier)))
-   rhs: (usage (variable (identifier)))
-  )
-  body: (array)
- )
-)
+ (call
+  name: (identifier)
+  arguments: (arguments
+   (in
+    left: (usage variable: (identifier))
+    right: (usage variable: (identifier))))
+  body: (array))
+ (call
+  name: (identifier)
+  arguments: (arguments
+   (not_in
+    left: (string double_quoted: (double_quoted))
+    right: (usage variable: (identifier))))
+  body: (array))
+ (call
+  name: (identifier)
+  arguments: (arguments
+   (not_in
+    left: (usage variable: (identifier))
+    right: (usage variable: (identifier))))
+  body: (array)))

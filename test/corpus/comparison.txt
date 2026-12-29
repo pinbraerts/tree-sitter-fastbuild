@@ -13,7 +13,7 @@ compare Equal
 ====================
 compare Not Equal
 ====================
-.IntA == .IntB
+.IntA != .IntB
 --------------------
 (source_file
  (compare
